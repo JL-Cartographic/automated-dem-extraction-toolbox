@@ -3,6 +3,9 @@
 **Python toolbox for ArcGIS Pro** | Version 1.0 · December 2026  
 Developed by John Lyman — JL Cartographic
 
+<img width="657" height="660" alt="Example_Output" src="https://github.com/user-attachments/assets/77e2c714-61ec-4300-98e8-ef210980bb6f" />
+
+
 ## Overview
 
 I built this tool to simplify the process of acquiring digital elevation models (DEMs) for GIS projects. Downloading elevation data for a large study area can involve making multiple requests, keeping track of individual rasters, projecting them, and mosaicking them into one dataset. Image services also limit the size of individual requests.
@@ -58,25 +61,27 @@ The toolbox also uses the Python standard library modules `os`, `math`, `time`, 
 
 No predefined project folder structure is required.
 
-### Tool parameters
+### Tool Parameters
 
 | Parameter | Description | Example |
 |---|---|---|
-| DEM Image Service URL | The URL of the elevation service you want to pull data from. It must end in `/ImageServer`. | USGS 3DEP URL below |
-| Area of Interest | The area you want to extract elevation data from. Draw a polygon or select an existing polygon feature. The extraction uses its rectangular extent. | Approx. 2 × 2 km around Bailey, Colorado |
-| Output Coordinate System | The coordinate system you want your final DEM in. It must be a registered projected coordinate system using meters. | WGS 1984 UTM Zone 13N (32613) |
-| Cell Size (Meters) | The desired resolution of your DEM. A smaller cell size does not improve the detail of the original data. | 5 |
-| Maximum Tile Dimension (Pixels) | The maximum width or height of each tile. Smaller dimensions create more tiles but reduce the size of each server request. | 256 |
-| Output DEM | Where you want to save your final DEM and what you want to name it. Use a new `.tif` filename. | `Final_DEM.tif` |
-| Extracted Tiles Folder | Where you want the individual tiles stored. The tool creates a new subfolder for each run. | Your existing project folder |
+| DEM Image Service URL | The URL of the elevation image service you want to pull from. It needs to end in `/ImageServer`. | `https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer` |
+| Area of Interest | The area you want to extract elevation data from. Draw a polygon or use an existing polygon feature. The tool extracts the rectangular extent of that polygon. | Mount St. Helens, Washington |
+| Output Coordinate System | The coordinate system you want the final DEM in. It must be a projected coordinate system that uses meters. | WGS 1984 UTM Zone 10N (32610) |
+| Cell Size (Meters) | The output resolution of the DEM. Smaller values give smaller cells, but they do not add detail beyond what the source data supports. | 2 |
+| Maximum Tile Dimension (Pixels) | The maximum width or height of each extraction tile. Smaller values make more tiles; larger values make fewer, bigger requests. | 2048 |
+| Output DEM | The name and save location for the final mosaicked DEM. Use a new `.tif` filename. | `Mount_St_Helens_DEM.tif` |
+| Extracted Tiles Folder | The folder where extracted tile subfolders will be created during the run. The tool makes a new subfolder for each extraction. | `Final_Project` |
 
-For a first extraction, try the USGS 3DEP service:
+For this example, use the USGS 3DEP service:
 
 ```text
 https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer
-```
 
-Enter the parameters above and click **Run**. Monitor the geoprocessing messages as each tile is downloaded and validated. With the example settings, a roughly 2 × 2 km AOI should produce four tiles. The exact number depends on the extent you draw. The default maximum tile dimension in the toolbox is 2048 pixels; 256 is used here to demonstrate multi-tile extraction.
+Enter the parameters above and click **Run**. Monitor the geoprocessing messages as each tile is downloaded and validated. With the example settings, a roughly 2 × 2 km AOI should produce four tiles. The exact number depends on the extent you draw. The default maximum tile dimension in the toolbox is 2048 pixels.
+
+<img width="1917" height="1017" alt="Setup" src="https://github.com/user-attachments/assets/ff0e23d7-8157-4046-ad6c-6f70f4fa456c" />
+
 
 ### Cell size and tile dimensions
 
