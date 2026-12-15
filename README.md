@@ -176,6 +176,13 @@ Individual rasters are checked for their expected dimensions, cell size, spatial
 | Output already exists | Select a new output filename. The extraction parent folder can remain the same. |
 | Large or slow extraction | Reduce the AOI or use a larger cell size if appropriate for your analysis. Check disk space and server request limits. |
 
+
+## Project Origins
+
+This toolbox evolved from a Python notebook I originally developed to automate elevation data acquisition and raster processing. The original notebook remains available to document the development and progression of this project from a scripted workflow to a reusable ArcGIS Pro geoprocessing tool.
+
+[View the Original DEM Processing Notebook](https://github.com/JL-Cartographic/automated-dem-processing-notebook)
+
 ---
 
 **JL Cartographic**
