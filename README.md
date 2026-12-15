@@ -178,6 +178,6 @@ Individual rasters are checked for their expected dimensions, cell size, spatial
 
 ---
 
-**John Lyman — JL Cartographic**
+**JL Cartographic**
 
 Cheers!
